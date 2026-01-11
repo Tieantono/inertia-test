@@ -37,16 +37,24 @@
         </li>
         </ul>
     </div>
+
+    <button @click="increment" type="button">Clicked {{ count }} times</button>
   </div>
 </template>
 
 <script setup>
 import { Head } from '@inertiajs/vue3'
-import { version as vue_version } from 'vue';
+import { version as vue_version, ref } from 'vue';
 
 import railsSvg from '/assets/rails.svg'
 import inertiaSvg from '/assets/inertia.svg'
 import vueSvg from '/assets/vue.svg'
+
+const count = ref(0);
+
+function increment() {
+  count.value++;
+}
 
 defineProps({
   rails_version: String,
